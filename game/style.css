@@ -1,0 +1,76 @@
+/* Vowel Heist: dark vault-room look, gold on ink, big readable tiles. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #14101d; color: #f4ead8; font-family: "Trebuchet MS", Verdana, sans-serif; }
+#app { max-width: 880px; margin: 0 auto; padding: 12px 20px 32px; }
+#topbar { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 2px 10px; border-bottom: 2px solid #3a2f55; }
+.brand { font-weight: 900; letter-spacing: 2px; font-size: 20px; color: #ffd75e; }
+.topstats { font-size: 14px; letter-spacing: 1px; color: #b9a8d9; }
+.topstats b { color: #ffd75e; font-size: 18px; }
+.screen { text-align: center; }
+h1 { font-size: 50px; line-height: 0.95; margin: 12px 0 6px; letter-spacing: 4px; color: #ffd75e; text-shadow: 0 4px 0 #7a5b12, 0 8px 24px rgba(0,0,0,.6); }
+.tagline { font-size: 17px; color: #d8c9f2; margin: 4px 0 12px; line-height: 1.4; }
+.howto { background: #221a33; border: 2px solid #4a3a6e; border-radius: 14px; padding: 10px 20px; text-align: left; margin: 0 auto 14px; max-width: 640px; }
+.howto h2 { margin: 2px 0 6px; font-size: 17px; letter-spacing: 2px; color: #ffd75e; }
+.howto ol { margin: 0 0 8px; padding-left: 22px; line-height: 1.45; font-size: 15px; }
+.howto li { margin-bottom: 4px; }
+.twist { font-style: italic; color: #c9f2d8; border-top: 1px dashed #4a3a6e; padding-top: 10px; line-height: 1.5; }
+.controls { color: #b9a8d9; font-size: 14px; line-height: 1.5; }
+.bigbtn { background: #ffd75e; color: #241a05; border: none; border-radius: 12px; padding: 13px 30px; font-size: 20px; font-weight: 900; letter-spacing: 2px; cursor: pointer; box-shadow: 0 5px 0 #a8842a; }
+.bigbtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #a8842a; }
+.fine { color: #8f7fb3; font-size: 13px; margin-top: 14px; }
+
+#hud { display: flex; gap: 10px; justify-content: center; margin: 14px 0 8px; }
+.hud-box { background: #221a33; border: 2px solid #4a3a6e; border-radius: 10px; padding: 8px 16px; font-size: 14px; letter-spacing: 1px; color: #b9a8d9; }
+.hud-box b { color: #ffd75e; font-size: 20px; margin-left: 4px; }
+#timer { position: relative; height: 26px; background: #221a33; border: 2px solid #4a3a6e; border-radius: 13px; overflow: hidden; margin: 0 auto 16px; max-width: 560px; }
+#timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #7ec850, #ffd75e); transition: width .2s linear; }
+#timer.low #timer-fill { background: linear-gradient(90deg, #e05252, #ff8a5e); }
+#timer-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: #ffffff; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 6px rgba(0,0,0,.8); }
+
+#vault { background: #221a33; border: 2px solid #4a3a6e; border-radius: 14px; padding: 16px 14px 12px; margin-bottom: 16px; }
+.vault-label { font-size: 15px; letter-spacing: 2px; color: #b9a8d9; margin-bottom: 10px; }
+.vault-label span { color: #ffd75e; font-weight: 700; }
+#skeleton { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+.tile { width: 52px; height: 62px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; background: #3a2f55; border: 2px solid #6b579e; border-radius: 10px; color: #f4ead8; }
+.tile.stolen { background: #1a1426; border-style: dashed; color: #6b579e; font-size: 26px; }
+.vault-hint { color: #b9a8d9; font-size: 15px; margin-bottom: 12px; }
+.vault-hint b { color: #f4ead8; }
+#answer { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; min-height: 62px; margin-bottom: 8px; }
+.tile.given { background: #3a2f55; }
+.tile.typed { background: #ffd75e; color: #241a05; border-color: #ffd75e; }
+.tile.hint { background: #7ec850; color: #12260a; border-color: #7ec850; }
+.tile.empty { background: #1a1426; border-style: dashed; color: #6b579e; }
+#answer.shake { animation: shake .3s; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+#feedback { min-height: 26px; font-size: 17px; font-weight: 700; }
+#feedback.good { color: #8be08b; }
+#feedback.bad { color: #ff8a7a; }
+#feedback.info { color: #9ecfff; }
+
+#keyboard { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; }
+.vowel { width: 64px; height: 64px; font-size: 32px; font-weight: 900; border-radius: 12px; border: 2px solid #ffd75e; background: #2c2144; color: #ffd75e; cursor: pointer; }
+.vowel:active { background: #ffd75e; color: #241a05; }
+#actions { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.actbtn { padding: 12px 20px; font-size: 16px; font-weight: 800; border-radius: 10px; border: 2px solid #6b579e; background: #221a33; color: #f4ead8; cursor: pointer; }
+.actbtn.primary { background: #ffd75e; border-color: #ffd75e; color: #241a05; }
+.actbtn:disabled { opacity: .45; cursor: default; }
+
+#history { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 30px; }
+.chip { background: #221a33; border: 1px solid #4a3a6e; border-radius: 8px; padding: 5px 10px; font-size: 13px; color: #d8c9f2; }
+.chip b { color: #ffd75e; }
+.chip.missed { color: #8f7fb3; text-decoration: line-through; }
+.chip.missed b { color: #8f7fb3; }
+
+#final-score { font-size: 84px; font-weight: 900; color: #ffd75e; line-height: 1; margin: 6px 0; text-shadow: 0 4px 0 #7a5b12; }
+.final-stats { display: flex; gap: 10px; justify-content: center; margin: 16px 0; }
+.stat { background: #221a33; border: 2px solid #4a3a6e; border-radius: 10px; padding: 12px 18px; min-width: 150px; }
+.stat span { display: block; font-size: 12px; letter-spacing: 1px; color: #b9a8d9; margin-bottom: 4px; }
+.stat b { font-size: 24px; color: #ffd75e; }
+#final-history { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; max-width: 640px; margin-left: auto; margin-right: auto; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 640px) {
+  h1 { font-size: 44px; }
+  .tile { width: 40px; height: 50px; font-size: 26px; }
+  .vowel { width: 54px; height: 54px; font-size: 26px; }
+  #final-score { font-size: 64px; }
+}
