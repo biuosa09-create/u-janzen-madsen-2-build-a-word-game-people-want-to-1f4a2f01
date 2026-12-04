@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Heist — Steal Back the Vowels</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🕵️ VOWEL HEIST</div>
+    <div class="topstats">BEST <b id="best-top">0</b></div>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen">
+    <h1>VOWEL<br>HEIST</h1>
+    <p class="tagline">The Vowel Thief stole every vowel in town.<br>Steal them back — one vault at a time.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>Each vault shows a word with its <b>vowels stolen</b> — only the consonants remain.</li>
+        <li><b>Type the missing vowels</b> (keyboard or the vowel buttons) to rebuild the word, then press <b>Enter</b>.</li>
+        <li>Crack the vault before its clock runs out. Longer words and faster cracks pay more.</li>
+        <li>Crack vaults in a row to build a <b>streak</b>: 3 in a row pays double, 5 in a row pays triple.</li>
+        <li>Stuck? A <b>hint</b> reveals one vowel for −50 points (2 per vault).</li>
+      </ol>
+      <p class="twist">The twist: you never type a consonant. Every guess is pure vowels — so a word you half-know still has to be earned, and every vault is a little heist of its own.</p>
+      <p class="controls">Controls: type A E I O U · Enter to submit · Backspace to erase · H for a hint · mouse works too.</p>
+    </div>
+    <button id="btn-start" class="bigbtn">START THE HEIST</button>
+    <p class="fine">10 vaults per heist · best score saved on this device</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <div id="hud">
+      <div class="hud-box">VAULT <b id="hud-round">1 / 10</b></div>
+      <div class="hud-box">SCORE <b id="hud-score">0</b></div>
+      <div class="hud-box">STREAK <b id="hud-streak">0</b></div>
+    </div>
+    <div id="timer"><div id="timer-fill"></div><span id="timer-text">25s</span></div>
+
+    <div id="vault">
+      <div class="vault-label">VAULT <span id="vault-no">1</span> · <span id="vault-category">Animal</span></div>
+      <div id="skeleton"></div>
+      <div class="vault-hint">The stolen word is <b id="word-len">8</b> letters long.</div>
+      <div id="answer"></div>
+      <div id="feedback" role="status" aria-live="polite"></div>
+    </div>
+
+    <div id="keyboard" aria-label="Vowel keyboard">
+      <button class="vowel" data-letter="A">A</button>
+      <button class="vowel" data-letter="E">E</button>
+      <button class="vowel" data-letter="I">I</button>
+      <button class="vowel" data-letter="O">O</button>
+      <button class="vowel" data-letter="U">U</button>
+    </div>
+    <div id="actions">
+      <button id="btn-erase" class="actbtn">⌫ ERASE</button>
+      <button id="btn-submit" class="actbtn primary">CRACK IT ↵</button>
+      <button id="btn-hint" class="actbtn">💡 HINT (−50)</button>
+    </div>
+
+    <div id="history"></div>
+  </section>
+
+  <!-- Game-over screen -->
+  <section id="screen-over" class="screen" hidden>
+    <h1>HEIST<br>COMPLETE</h1>
+    <div id="final-score">0</div>
+    <p class="tagline" id="final-line">You cracked 0 of 10 vaults.</p>
+    <div class="final-stats">
+      <div class="stat"><span>VAULTS CRACKED</span><b id="final-cracked">0 / 10</b></div>
+      <div class="stat"><span>BEST STREAK</span><b id="final-streak">0</b></div>
+      <div class="stat"><span>BEST SCORE</span><b id="final-best">0</b></div>
+    </div>
+    <div id="final-history"></div>
+    <button id="btn-again" class="bigbtn">PLAY AGAIN</button>
+    <p class="fine">Press Space or click to start a new heist.</p>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
